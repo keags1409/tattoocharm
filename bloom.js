@@ -76,7 +76,7 @@ export async function mountBloom(stage, { ink, sten, region, calm = false, onPro
   let drops = [], flood = 0, done = false, lastCount = 0, run = false, idle = 0, t0 = performance.now();
   const crop = [1, 1];
   const size = () => {
-    const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2);
+    const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio, r.width < 600 ? 1.5 : 2); // the wash is soft; 1.5x is plenty on phones
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     const ar = r.width / r.height, ir = iInk.width / iInk.height; // cover crop
     crop[0] = ar < ir ? ar / ir : 1; crop[1] = ar < ir ? 1 : ir / ar;
@@ -104,10 +104,15 @@ export async function mountBloom(stage, { ink, sten, region, calm = false, onPro
     let wet = 0; for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const ri = ((CH - 1 - y) * CW + x) * 4; if (regGrid[ri] > 128 && buf[(y * CW + x) * 4] > 60) wet++; }
     return wet / regSum;
   };
+  let acc = 0, prev = 0;
   const loop = (now) => {
-    const d = drops.shift(); step(d); step(); draw(); idle = d ? 0 : idle + 1;
+    // fixed 120 sim steps a second, whatever the screen's refresh rate (slow Safari frames, 120 Hz phones)
+    acc = Math.min(acc + (prev ? now - prev : 16.7), 100); prev = now;
+    const d = drops.shift(); if (d) step(d);
+    for (; acc >= 8.33; acc -= 8.33) step();
+    draw(); idle = d ? 0 : idle + 1;
     if (now - lastCount > 300) { lastCount = now; const p = Math.min(1, count()); onProgress(done ? 1 : p); if (!done && p > .85) { done = true; flood = 1; onDone(); } }
-    if (idle < 240 || drops.length) requestAnimationFrame(loop); else run = false; // stops once the paper has dried
+    if (idle < 240 || drops.length) requestAnimationFrame(loop); else { run = false; prev = 0; acc = 0; } // stops once the paper has dried
   };
   const go = () => { if (!run) { run = true; requestAnimationFrame(loop); } };
   const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height]; };
