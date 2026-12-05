@@ -100,6 +100,14 @@ h1 em { display: inline-block; }
   .stage { height: min(calc(100svh - 140px), 660px); justify-self: end; }
 }
 
+.try { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding: 0 16px 0 12px; border-radius: 999px; background: rgba(15,127,128,.1); color: var(--teal); font-size: 14px; font-weight: 700; text-decoration: none; }
+.try svg { width: 16px; height: 16px; animation: bob 1.6s ease-in-out infinite; }
+@media (min-width: 900px) { .try { display: none; } }
+/* win moment: drops of colour burst out and the frame glows once */
+.burst { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.burst i { position: absolute; left: 50%; top: 48%; width: 10px; height: 10px; margin: -5px; border-radius: 50% 50% 50% 0; }
+.stage.complete { animation: glow 1.6s ease-out 1; }
+@keyframes glow { 30% { box-shadow: 0 40px 70px -46px rgba(22,38,45,.65), 0 0 0 10px rgba(95,185,181,.45), 0 0 60px 10px rgba(95,185,181,.35); } }
 /* wash: a section's top edge is a bleeding pigment line, revealed by scroll */
 .wash { --tint: rgba(95,185,181,.2); padding-top: clamp(80px, 11vw, 140px); }
 .wash::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; bottom: 0; background: var(--tint); opacity: var(--w, 1); transform: translateY(calc((1 - var(--w, 1)) * 60px)); -webkit-mask: url(media/wash.png) top center / 1600px 90px no-repeat, linear-gradient(#000 0 0) 0 89px / 100% 100% no-repeat; mask: url(media/wash.png) top center / 1600px 90px no-repeat, linear-gradient(#000 0 0) 0 89px / 100% 100% no-repeat;}
@@ -176,7 +184,7 @@ main { isolation: isolate; }
 /* 7. visit */
 .visit { padding: clamp(60px, 9vw, 120px) var(--pad) 0; }
 .visit-grid { display: grid; gap: 30px; max-width: var(--maxw); margin: 0 auto; align-items: center; }
-.garden { margin: 0; } .garden img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 999px 999px var(--r) var(--r); }
+.garden { margin: 0 auto; width: 100%; max-width: 440px; } .garden img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 999px 999px var(--r) var(--r); }
 @media (max-width: 899px) { .garden img { aspect-ratio: 16 / 11; } }
 .garden figcaption { margin-top: 10px; font: italic 17px Bodoni, serif; color: var(--ink2); text-align: center; }
 .hours { width: 100%; max-width: 460px; border-collapse: collapse; margin: 0 0 24px; font-size: 15px; }

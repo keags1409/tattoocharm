@@ -55,7 +55,13 @@ viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(
 {
   const stage = $('#stage'), meter = $('#meter'), hint = $('#hint-t'), done = $('#done'), fill = $('#fill');
   const finish = () => {
+    if (stage.classList.contains('complete')) return;
     stage.classList.add('complete'); hint.textContent = 'Fresh from Charmaine\'s chair';
+    // the win: drops of her colours burst out of the turtle, the frame glows once, phones give a short buzz
+    if (!calm) { const box = $('#burst'), C = ['#0f7f80', '#5fb9b5', '#e98a5b', '#f2c14e', '#7fbf6a', '#3b7fd1'];
+      for (let i = 0; i < 26; i++) { const d = document.createElement('i'), a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 150; d.style.background = C[i % C.length]; box.append(d);
+        d.animate([{ transform: 'translate(0,0) rotate(-45deg) scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) rotate(${a * 57 - 45}deg) scale(1)`, opacity: 1, offset: .7 }, { transform: `translate(${Math.cos(a) * r * 1.1}px, ${Math.sin(a) * r * 1.1 + 30}px) rotate(${a * 57 - 45}deg) scale(.8)`, opacity: 0 }], { duration: 1300 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = () => d.remove(); }
+      try { navigator.vibrate?.(60); } catch {} }
     done.innerHTML = `Watercolour turtle · Charmaine <a href="${WA('Hi Charmaine, I love the watercolour turtle on your website. I\'d like a watercolour piece too.')}" target="_blank" rel="noopener">Ask for a watercolour piece →</a>`;
   };
   import('./bloom.js').then(({ mountBloom }) => mountBloom(stage, {

@@ -8,6 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f3ee">
 <link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TattooCharm · Where ink and art meet">
+<meta property="og:description" content="Fine line, realism, watercolour and cover-ups by Charmaine in a garden studio in Benoni North. Tap the stencil to drop in the colour.">
+<meta property="og:image" content="https://keags1409.github.io/tattoocharm/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://keags1409.github.io/tattoocharm/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero-stencil.webp" as="image">
 <link rel="stylesheet" href="site.css">
@@ -43,7 +50,7 @@
   <!-- 1. hero: the stencil of her turtle, tap to drop in the colour -->
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Garden tattoo studio · Benoni North</p>
+      <p class="eyebrow">Women-owned studio · Benoni North</p>
       <h1>Tattoos that <em>mean</em> something.</h1>
       <p class="lede">Fine line, realism, watercolour and cover-ups by Charmaine Buttrick, in a quiet garden studio on Goudvis Road. Send your idea on WhatsApp and she'll draw it for you.</p>
       <div class="cta">
@@ -55,6 +62,7 @@
         <li><i class="dot" id="open-dot"></i><span id="open-now">Open Monday to Saturday</span></li>
         <li><span class="gold">✦</span> 2026 Best of Ekurhuleni tattoo parlour</li>
       </ul>
+      <a class="try" href="#stage"><svg aria-hidden="true"><use href="#i-drop"/></svg>Tap her turtle below to colour it in ↓</a>
     </div>
     <figure class="stage" id="stage">
       <img class="still" src="media/hero-stencil.webp" width="1000" height="1250" alt="Charmaine's watercolour sea turtle tattoo, shown first as its purple stencil on the arm">
@@ -64,6 +72,7 @@
       </figcaption>
       <button class="fill" id="fill" type="button">Fill it in</button>
       <p class="done" id="done" aria-live="polite"></p>
+      <div class="burst" id="burst" aria-hidden="true"></div>
     </figure>
   </section>
 
