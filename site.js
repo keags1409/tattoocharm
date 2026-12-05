@@ -90,7 +90,7 @@ const TAG = { colour: 'Watercolour', fine: 'Fine line · black and grey', cover:
   const lay = () => { const w = stage.clientWidth, cw = Math.min(230, w * .5); stage.style.setProperty('--cw', `${cw}px`); R = (cw + 22) * N / (2 * Math.PI); };
   const draw = () => cards.forEach((c, i) => {
     const t = a + i * 360 / N, f = (Math.cos(t * Math.PI / 180) + 1) / 2; // 1 = straight in front
-    c.style.transform = `translate(-50%, -50%) translateZ(${-R}px) rotateY(${t}deg) translateZ(${R}px)`; c.style.visibility = f < .25 ? 'hidden' : '';
+    c.style.transform = `translate(-50%, -50%) translateZ(${-R}px) rotateY(${t}deg) translateZ(${R}px)`; c.style.visibility = f < .55 ? 'hidden' : '';
     c.style.setProperty('--f', f.toFixed(3)); c.tabIndex = f > .8 ? 0 : -1;
   });
   const loop = (now) => {
